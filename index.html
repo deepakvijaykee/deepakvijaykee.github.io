@@ -6,7 +6,7 @@
 <title>Deepak Vijaykeerthy &middot; Research</title>
 <meta name="description" content="Research Engineer at IBM. RL post-training for language models and agents, and stateful simulated environments and harnesses for training and evaluating them.">
 <link rel="canonical" href="https://deepakvijaykee.github.io/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2b46'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='28' font-weight='700' fill='%23ffffff'%3EDV%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111822'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='27' font-weight='600' fill='%23fcfcfd'%3EDV%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://deepakvijaykee.github.io/">
 <meta property="og:title" content="Deepak Vijaykeerthy, Research Engineer at IBM">
@@ -22,769 +22,1458 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
 </script>
 <style>
   :root {
-    --primary: #0f2b46;
-    --accent: #1d6fa5;
-    --accent-soft: #edf5fb;
-    --text: #273545;
-    --muted: #526375;
-    --faint: #64748b;
-    --bg: #ffffff;
-    --header-bg: rgba(255, 255, 255, 0.92);
-    --panel: #f8fafc;
-    --border: #e2e8f0;
-    --feat-bg: #f5f9fd;
-    --feat-border: #d2e3f3;
-    --pill-bg: #eaf3fb;
-    --pill: #185c8a;
-    --badge-bg: #0f2b46;
-    --badge: #ffffff;
+    --bg: #fcfcfd;
+    --surface: #f3f5f8;
+    --ink: #111822;
+    --text: #2a3441;
+    --muted: #536070;
+    --accent: #16528e;
+    --accent-hover: #0f3d6c;
+    --border: #e2e7ee;
+    --border-strong: #cdd5df;
+    --fig-bg: #ffffff;
+
     --sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
     --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
-    --base: 15.5px;
-    --h1: 1.95rem;
+
+    /* 3-step body type scale (h1 and navbar brand exempt) */
+    --text-h2: 1.125rem;
+    --text-body: 0.96875rem;
+    --text-sm: 0.875rem;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
     color-scheme: light;
   }
-  :root[data-theme="light"] {
-    color-scheme: light;
-  }
+
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --primary: #e4edf5;
-      --accent: #7fb6e6;
-      --accent-soft: #1a2836;
-      --text: #d7dfe7;
-      --muted: #9aa8b6;
-      --faint: #8493a2;
-      --bg: #11161c;
-      --header-bg: rgba(17, 22, 28, 0.92);
-      --panel: #171e26;
-      --border: #25303c;
-      --feat-bg: #15202b;
-      --feat-border: #27394c;
-      --pill-bg: #1c2c3c;
-      --pill: #9cc6ee;
-      --badge-bg: #263f57;
-      --badge: #e6eef5;
+      --bg: #0e1319;
+      --surface: #151c25;
+      --ink: #edf2f7;
+      --text: #cfd8e3;
+      --muted: #8f9dad;
+      --accent: #7ab4ec;
+      --accent-hover: #a2cef6;
+      --border: #232e3b;
+      --border-strong: #324154;
+      --fig-bg: #eef2f6;
       color-scheme: dark;
     }
   }
+
+  :root[data-theme="light"] {
+    --bg: #fcfcfd;
+    --surface: #f3f5f8;
+    --ink: #111822;
+    --text: #2a3441;
+    --muted: #536070;
+    --accent: #16528e;
+    --accent-hover: #0f3d6c;
+    --border: #e2e7ee;
+    --border-strong: #cdd5df;
+    --fig-bg: #ffffff;
+    color-scheme: light;
+  }
+
   :root[data-theme="dark"] {
-    --primary: #e4edf5;
-    --accent: #7fb6e6;
-    --accent-soft: #1a2836;
-    --text: #d7dfe7;
-    --muted: #9aa8b6;
-    --faint: #8493a2;
-    --bg: #11161c;
-    --header-bg: rgba(17, 22, 28, 0.92);
-    --panel: #171e26;
-    --border: #25303c;
-    --feat-bg: #15202b;
-    --feat-border: #27394c;
-    --pill-bg: #1c2c3c;
-    --pill: #9cc6ee;
-    --badge-bg: #263f57;
-    --badge: #e6eef5;
+    --bg: #0e1319;
+    --surface: #151c25;
+    --ink: #edf2f7;
+    --text: #cfd8e3;
+    --muted: #8f9dad;
+    --accent: #7ab4ec;
+    --accent-hover: #a2cef6;
+    --border: #232e3b;
+    --border-strong: #324154;
+    --fig-bg: #eef2f6;
     color-scheme: dark;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+
   body {
     font-family: var(--sans);
-    font-size: var(--base);
+    font-size: var(--text-body);
     color: var(--text);
     background: var(--bg);
-    line-height: 1.7;
+    line-height: 1.68;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:focus-visible, button:focus-visible {
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: color 160ms var(--ease);
+  }
+
+  a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline-offset: 3px;
+    border-radius: 3px;
   }
+
+  strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
   code {
     font-family: var(--mono);
-    font-size: 0.87em;
-    background: var(--panel);
-    padding: 0.08rem 0.32rem;
+    font-size: 0.89em;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0.08rem 0.34rem;
     border-radius: 4px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 200;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    transition: top 160ms var(--ease);
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+    text-decoration: none;
+    color: var(--bg);
   }
 
   /* Header */
-  header {
-    background: var(--header-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 1.5rem;
+  header.site-header {
     position: sticky;
     top: 0;
     z-index: 100;
-  }
-  nav {
-    max-width: 820px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 54px;
-    gap: 1rem;
-  }
-  nav .name {
-    font-weight: 600;
-    font-size: 0.98rem;
-    color: var(--primary);
-    white-space: nowrap;
-  }
-  nav .name:hover { text-decoration: none; color: var(--accent); }
-  .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-  }
-  nav ul {
-    list-style: none;
-    display: flex;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-  }
-  nav ul a {
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 500;
-  }
-  nav ul a:hover { color: var(--primary); text-decoration: none; }
-  .theme-toggle {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: 6px;
-    padding: 0.18rem 0.55rem;
-    font: inherit;
-    font-size: 0.78rem;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .theme-toggle:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
   }
 
-  main.container {
-    max-width: 820px;
-    margin: 0 auto;
-    padding: 2.75rem 1.5rem 2rem;
+  header.site-header.scrolled {
+    background: var(--bg);
+    border-bottom-color: var(--border);
   }
 
-  /* Hero */
-  .hero {
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2rem);
+    min-height: 58px;
     display: flex;
-    gap: 2rem;
-    align-items: flex-start;
+    align-items: center;
+    gap: 1.5rem;
   }
-  .avatar {
-    width: 144px;
-    height: 144px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    object-fit: cover;
-    border: 2px solid var(--border);
-  }
-  h1 {
-    font-size: var(--h1);
+
+  .brand {
+    font-size: 1.0625rem;
     font-weight: 600;
-    color: var(--primary);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
   }
-  .role {
-    font-size: 1rem;
-    color: var(--muted);
-    font-weight: 500;
-    margin-top: 0.2rem;
-  }
-  .focus {
-    font-size: 0.88rem;
+
+  .brand:hover {
     color: var(--accent);
-    font-weight: 500;
-    margin: 0.2rem 0 0.9rem;
-  }
-  .bio {
-    font-size: 0.95rem;
-    line-height: 1.72;
-  }
-  .bio + .bio { margin-top: 0.55rem; }
-  .email-btn {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--accent);
-    border-radius: 5px;
-    padding: 0.06rem 0.48rem;
-    font: inherit;
-    font-size: 0.86em;
-    font-weight: 500;
-    cursor: pointer;
-    vertical-align: baseline;
-  }
-  .email-btn:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .social {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1rem;
-  }
-  .social a {
-    padding: 0.28rem 0.78rem;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--muted);
-  }
-  .social a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
     text-decoration: none;
   }
 
-  /* Recent strip */
-  .recent {
-    margin-top: 2rem;
-    padding: 0.95rem 1.15rem;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+  .nav-inner nav {
+    margin-left: auto;
   }
-  .recent-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--faint);
-    margin-bottom: 0.45rem;
-  }
-  .recent ul {
+
+  nav ul {
     list-style: none;
-    display: grid;
-    gap: 0.35rem;
-  }
-  .recent li {
-    font-size: 0.88rem;
-    line-height: 1.55;
     display: flex;
-    gap: 0.65rem;
-    align-items: baseline;
+    align-items: center;
+    gap: 1.35rem;
   }
-  .recent .tag {
-    flex-shrink: 0;
-    font-family: var(--mono);
-    font-size: 0.74rem;
+
+  nav ul a {
+    font-size: var(--text-sm);
     font-weight: 500;
-    color: var(--pill);
-    background: var(--pill-bg);
-    padding: 0.05rem 0.45rem;
-    border-radius: 4px;
-    min-width: 96px;
-    text-align: center;
-  }
-  .recent a { font-weight: 500; }
-
-  /* Sections */
-  section { margin-top: 2.75rem; }
-  h2 {
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--primary);
-    letter-spacing: -0.01em;
-    margin-bottom: 1rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .group {
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-    margin: 1.5rem 0 0.55rem;
-  }
-  .group:first-of-type { margin-top: 0.25rem; }
-
-  /* Research and code entries */
-  .entry-list {
-    display: grid;
-    gap: 0.9rem;
-  }
-  .entry {
-    padding: 0.95rem 1.15rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg);
-  }
-  .entry.lead-entry {
-    background: var(--feat-bg);
-    border-color: var(--feat-border);
-    border-left: 3px solid var(--accent);
-  }
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: baseline;
-  }
-  .title {
-    font-weight: 600;
-    color: var(--primary);
-    font-size: 0.98rem;
-  }
-  .head a.title { color: var(--accent); }
-  .head a.title code {
-    background: none;
-    padding: 0;
-    font-size: 0.96rem;
-    font-weight: 600;
-  }
-  .pill {
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.06rem 0.52rem;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    color: var(--pill);
-    white-space: nowrap;
-  }
-  .entry p {
-    font-size: 0.93rem;
-    color: var(--text);
-    margin-top: 0.35rem;
-    line-height: 1.7;
-  }
-  ul.findings {
-    padding-left: 1.15rem;
-    font-size: 0.92rem;
-    color: var(--text);
-    margin-top: 0.5rem;
-    line-height: 1.68;
-  }
-  ul.findings li { margin: 0.3rem 0; }
-
-  /* Notes */
-  .notes { list-style: none; }
-  .notes li {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.93rem;
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    align-items: baseline;
-  }
-  .notes li:last-child { border-bottom: none; }
-  .notes .src {
-    font-family: var(--mono);
-    color: var(--faint);
-    font-size: 0.78rem;
-    white-space: nowrap;
-  }
-
-  /* Featured publications */
-  .featured {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 1.25rem;
-    background: var(--feat-bg);
-    border: 1px solid var(--feat-border);
-    border-radius: 10px;
-    padding: 1.2rem;
-    margin-bottom: 1rem;
-  }
-  .featured .fig {
-    display: block;
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    height: 150px;
-    overflow: hidden;
-  }
-  .featured .fig img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 5px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .featured .fig {
-      background: #e9eef3;
-      border-color: var(--feat-border);
-    }
-    :root:not([data-theme="light"]) .featured .fig img {
-      filter: contrast(0.96) brightness(0.96);
-    }
-  }
-  :root[data-theme="dark"] .featured .fig {
-    background: #e9eef3;
-    border-color: var(--feat-border);
-  }
-  :root[data-theme="dark"] .featured .fig img {
-    filter: contrast(0.96) brightness(0.96);
-  }
-  .label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-  }
-  .feat-title {
-    font-size: 1.04rem;
-    font-weight: 600;
-    color: var(--primary);
-    line-height: 1.38;
-    margin-top: 0.15rem;
-  }
-  .feat-title a { color: inherit; }
-  .feat-title a:hover { color: var(--accent); }
-  .authors {
-    font-size: 0.85rem;
     color: var(--muted);
-    margin-top: 0.22rem;
-    line-height: 1.5;
+    padding: 0.25rem 0;
+    white-space: nowrap;
   }
-  .me { font-weight: 600; color: var(--text); }
-  .featured p {
-    font-size: 0.89rem;
-    margin-top: 0.45rem;
-    line-height: 1.65;
-  }
-  .plinks {
-    font-size: 0.84rem;
-    font-weight: 600;
-    margin-top: 0.55rem;
-  }
-  .plinks a { margin-right: 1rem; }
 
-  /* Compact publication list */
-  .pub-list { list-style: none; margin-top: 0.6rem; }
-  .pub-list li {
-    display: flex;
-    gap: 0.85rem;
-    align-items: baseline;
-    padding: 0.72rem 0;
-    border-bottom: 1px solid var(--border);
+  nav ul a:hover,
+  nav ul a.active {
+    color: var(--ink);
+    text-decoration: none;
   }
-  .pub-list li:last-child { border-bottom: none; }
-  .year {
-    flex-shrink: 0;
-    font-family: var(--mono);
-    font-size: 0.74rem;
+
+  nav ul a.active {
+    box-shadow: inset 0 -1.5px 0 var(--accent);
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--text-sm);
     font-weight: 500;
-    color: var(--badge);
-    background: var(--badge-bg);
-    padding: 0.1rem 0.48rem;
-    border-radius: 4px;
-    min-width: 46px;
-    text-align: center;
+    padding: 0.25rem 0.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 160ms var(--ease), background-color 160ms var(--ease);
   }
-  .pt { font-weight: 600; font-size: 0.93rem; line-height: 1.45; color: var(--primary); }
-  .pt a { color: inherit; }
-  .pt a:hover { color: var(--accent); }
-  .pa { font-size: 0.84rem; color: var(--muted); margin-top: 0.12rem; line-height: 1.5; }
-  .pd { font-size: 0.86rem; color: var(--text); margin-top: 0.25rem; line-height: 1.6; }
-  .pv { font-size: 0.82rem; font-weight: 600; color: var(--accent); margin-top: 0.15rem; }
-  .more { margin-top: 0.95rem; font-size: 0.9rem; color: var(--muted); }
 
-  /* Experience */
-  .exp { list-style: none; }
-  .exp li {
-    padding: 0.65rem 0;
-    border-bottom: 1px solid var(--border);
+  .theme-toggle:hover {
+    color: var(--ink);
+    background: var(--surface);
   }
-  .exp li:last-child { border-bottom: none; }
-  .exp .org { font-weight: 600; color: var(--primary); }
-  .exp .what { color: var(--muted); font-size: 0.9rem; }
-  .exp-d { color: var(--text); font-size: 0.9rem; margin-top: 0.25rem; line-height: 1.65; }
 
-  footer {
-    max-width: 820px;
-    margin: 2.5rem auto 0;
-    text-align: center;
-    padding: 1.75rem 1.5rem 2.25rem;
-    font-size: 0.8rem;
-    color: var(--faint);
+  .theme-toggle svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  /* Page container & asymmetric editorial grid */
+  main.page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(2.25rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2rem) 3rem;
+  }
+
+  .band {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .band + .band {
+    margin-top: 2.75rem;
+    padding-top: 2.5rem;
     border-top: 1px solid var(--border);
   }
 
+  .rail {
+    position: sticky;
+    top: 78px;
+  }
+
+  .rail h2 {
+    font-size: var(--text-h2);
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  /* Hero */
+  .hero-rail {
+    position: static;
+  }
+
+  .avatar {
+    display: block;
+    width: 152px;
+    height: 152px;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: center 22%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.6vw, 2.5rem);
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .role {
+    font-size: var(--text-body);
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 0.45rem;
+  }
+
+  .focus {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 0.15rem;
+  }
+
+  .bio-wrap {
+    margin-top: 1.15rem;
+    max-width: 64ch;
+  }
+
+  .bio + .bio {
+    margin-top: 0.65rem;
+  }
+
+  .email-btn,
+  .copy-btn {
+    background: transparent;
+    border: 0;
+    font: inherit;
+    color: var(--accent);
+    cursor: pointer;
+    padding: 0;
+    border-bottom: 1px dashed var(--accent);
+    transition: color 160ms var(--ease), border-color 160ms var(--ease);
+  }
+
+  .email-btn:hover,
+  .copy-btn:hover {
+    color: var(--accent-hover);
+    border-bottom-style: solid;
+    border-bottom-color: var(--accent-hover);
+  }
+
+  .copy-btn {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    border-bottom-color: var(--border-strong);
+    margin-left: 0.5rem;
+  }
+
+  .social {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.35rem;
+    margin-top: 1.15rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--border);
+    max-width: 64ch;
+  }
+
+  .social a {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .social a::after {
+    content: "\2197";
+    font-size: 0.85em;
+    color: var(--muted);
+    transition: transform 160ms var(--ease), color 160ms var(--ease);
+  }
+
+  .social a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .social a:hover::after {
+    color: var(--accent);
+    transform: translate(1.5px, -1.5px);
+  }
+
+  /* Recent */
+  .recent-band {
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .recent-list {
+    list-style: none;
+  }
+
+  .recent-list li {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 0.35rem 1rem;
+    align-items: baseline;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .recent-list li:first-child {
+    padding-top: 0;
+  }
+
+  .recent-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .recent-tag {
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .recent-text {
+    min-width: 0;
+  }
+
+  .recent-text a {
+    font-weight: 500;
+  }
+
+  /* Shared entry typography (Code, Research, Experience) */
+  .item {
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item:first-child {
+    padding-top: 0;
+  }
+
+  .item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .item-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    max-width: 64ch;
+  }
+
+  .item-title {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .item-title a {
+    color: var(--accent);
+  }
+
+  .item-title a:hover {
+    color: var(--accent-hover);
+  }
+
+  .repo-link code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: 1em;
+    font-weight: 600;
+  }
+
+  .repo-link::after {
+    content: " \2197";
+    font-family: var(--sans);
+    font-size: 0.88em;
+    color: var(--muted);
+  }
+
+  .status {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .prose {
+    margin-top: 0.45rem;
+    max-width: 64ch;
+  }
+
+  /* Code findings */
+  ul.findings {
+    list-style: none;
+    margin-top: 0.75rem;
+    max-width: 64ch;
+  }
+
+  ul.findings li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-top: 0.55rem;
+  }
+
+  ul.findings li:first-child {
+    margin-top: 0;
+  }
+
+  ul.findings li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 6px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+
+  /* Notes */
+  .notes-list {
+    list-style: none;
+  }
+
+  .notes-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notes-list li:first-child {
+    padding-top: 0;
+  }
+
+  .notes-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .notes-list a {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .notes-list a:hover {
+    color: var(--accent);
+  }
+
+  .notes-list .src {
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Research groups & lead thread */
+  .group {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent);
+    margin: 2rem 0 0.9rem;
+  }
+
+  .group:first-child {
+    margin-top: 0;
+  }
+
+  .lead-entry {
+    background: var(--surface);
+    border-left: 2.5px solid var(--accent);
+    padding: 1.1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+    border-bottom: 0;
+  }
+
+  .lead-entry .item-head,
+  .lead-entry .prose {
+    max-width: 62ch;
+  }
+
+  /* Publications */
+  .featured {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .featured:first-child {
+    padding-top: 0;
+  }
+
+  .featured h3 {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.42;
+    max-width: 64ch;
+  }
+
+  .featured h3 a {
+    color: inherit;
+  }
+
+  .featured h3 a:hover {
+    color: var(--accent);
+  }
+
+  .pub-meta {
+    margin-top: 0.25rem;
+    max-width: 64ch;
+  }
+
+  .authors {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .venue {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 0.15rem;
+  }
+
+  .me {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .fig-trigger {
+    display: block;
+    width: 100%;
+    max-width: 580px;
+    margin: 0.95rem 0 0.85rem;
+    padding: 0.7rem;
+    background: var(--fig-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: zoom-in;
+    text-align: left;
+    transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+
+  .fig-trigger:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .fig-trigger img {
+    display: block;
+    width: 100%;
+    max-height: 295px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+
+  .fig-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid #e2e7ee;
+    font-size: var(--text-sm);
+    color: #536070;
+  }
+
+  .fig-zoom {
+    color: #16528e;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .plinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    margin-top: 0.65rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  /* Compact publication list */
+  .pub-list {
+    list-style: none;
+    margin-top: 0.5rem;
+  }
+
+  .pub-list li {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 0.25rem 0.9rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pub-list li:last-child {
+    border-bottom: 0;
+  }
+
+  .year {
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .pt {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.42;
+    max-width: 64ch;
+  }
+
+  .pt a {
+    color: inherit;
+  }
+
+  .pt a:hover {
+    color: var(--accent);
+  }
+
+  .pa {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    margin-top: 0.15rem;
+    line-height: 1.5;
+    max-width: 64ch;
+  }
+
+  .pd {
+    margin-top: 0.45rem;
+    max-width: 64ch;
+  }
+
+  .pv {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 0.2rem;
+  }
+
+  .more {
+    margin-top: 1.15rem;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  /* Experience */
+  .exp-list {
+    list-style: none;
+  }
+
+  .exp-list li {
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-list li:first-child {
+    padding-top: 0;
+  }
+
+  .exp-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .exp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.55rem;
+  }
+
+  .org {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .what {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .exp-d {
+    margin-top: 0.4rem;
+    max-width: 64ch;
+  }
+
+  /* Footer */
+  footer.site-footer {
+    max-width: 960px;
+    margin: 1rem auto 0;
+    padding: 1.5rem clamp(1.25rem, 4vw, 2rem) 2.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  footer.site-footer a {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  footer.site-footer a:hover {
+    color: var(--ink);
+  }
+
+  /* Native lightbox dialog for publication diagrams */
+  dialog.fig-dialog {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    max-width: min(960px, 92vw);
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  }
+
+  dialog.fig-dialog::backdrop {
+    background: rgba(14, 19, 25, 0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialog-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .dialog-close {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .dialog-close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .dialog-body {
+    padding: 1rem;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    max-height: calc(90vh - 54px);
+  }
+
+  .dialog-body img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(84vh - 60px);
+    width: auto;
+    height: auto;
+  }
+
+  /* Tablet / Narrow desktop */
+  @media (max-width: 820px) {
+    .band {
+      grid-template-columns: 1fr;
+      row-gap: 1rem;
+    }
+
+    .rail {
+      position: static;
+    }
+
+    .band + .band {
+      margin-top: 2.25rem;
+      padding-top: 2rem;
+    }
+
+    .hero {
+      grid-template-columns: 120px minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+    }
+  }
+
+  /* Mobile */
   @media (max-width: 680px) {
-    html { scroll-padding-top: 100px; }
-    header { padding: 0 1rem; }
-    nav { flex-wrap: wrap; padding: 0.65rem 0; row-gap: 0.4rem; }
-    .nav-right { gap: 0.85rem; width: 100%; justify-content: space-between; }
-    nav ul { gap: 0.9rem; }
-    main.container { padding: 2rem 1rem 1.5rem; }
-    .hero { flex-direction: column; align-items: center; gap: 1.25rem; }
-    .hero > div { align-self: stretch; text-align: left; }
-    .hero h1, .hero .role, .hero .focus { text-align: center; }
-    .social { justify-content: center; }
-    .recent li { flex-direction: column; gap: 0.2rem; }
-    .recent .tag { min-width: 0; }
-    .notes li { flex-direction: column; gap: 0.15rem; }
-    .featured { grid-template-columns: 1fr; padding: 1rem; }
-    .featured .fig { height: 170px; }
-    .pub-list li { flex-direction: column; gap: 0.25rem; }
+    html {
+      scroll-padding-top: 20px;
+    }
+
+    header.site-header {
+      position: static;
+      border-bottom-color: var(--border);
+    }
+
+    .nav-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      row-gap: 0.55rem;
+      column-gap: 0.75rem;
+      align-items: center;
+      padding-top: 0.85rem;
+      padding-bottom: 0.8rem;
+      min-height: 0;
+    }
+
+    .brand {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .theme-toggle {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+
+    .nav-inner nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-left: 0;
+    }
+
+    nav ul {
+      gap: 0.4rem 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .hero {
+      grid-template-columns: 1fr;
+      row-gap: 1.1rem;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+    }
+
+    .recent-list li {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+
+    .notes-list li {
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .pub-list li {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+
+    .lead-entry {
+      padding: 0.95rem 1rem;
+    }
+
+    .fig-caption {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  @media print {
+    header.site-header,
+    .theme-toggle,
+    .fig-zoom,
+    footer.site-footer a,
+    dialog.fig-dialog {
+      display: none !important;
+    }
+    body {
+      background: #ffffff;
+      color: #111822;
+      font-size: 10.5pt;
+    }
+    .band {
+      grid-template-columns: 130px 1fr;
+      column-gap: 1.5rem;
+    }
+    .rail {
+      position: static;
+    }
+    .item, .featured, .pub-list li, .exp-list li {
+      break-inside: avoid;
+    }
+    a {
+      color: #111822;
+      text-decoration: underline;
+    }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <nav aria-label="Primary">
-    <a class="name" href="#about">Deepak Vijaykeerthy</a>
-    <div class="nav-right">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="#about">Deepak Vijaykeerthy</a>
+    <nav aria-label="Primary">
       <ul>
-        <li><a href="#research">Research</a></li>
         <li><a href="#code">Code</a></li>
         <li><a href="#notes">Notes</a></li>
+        <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#experience">Experience</a></li>
       </ul>
-      <button class="theme-toggle" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle color theme">Dark</button>
-    </div>
-  </nav>
+    </nav>
+    <button class="theme-toggle" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle color theme">
+      <span id="theme-icon" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </div>
 </header>
 
-<main class="container">
+<main class="page" id="content" tabindex="-1">
 
-  <div class="hero" id="about">
-    <img class="avatar" src="images/photo.jpeg" alt="Deepak Vijaykeerthy" width="144" height="144">
-    <div>
+  <section class="band hero" id="about" aria-label="Introduction">
+    <div class="hero-rail">
+      <img class="avatar" src="images/avatar.jpg" alt="Deepak Vijaykeerthy" width="152" height="152">
+    </div>
+    <div class="content">
       <h1>Deepak Vijaykeerthy</h1>
       <div class="role">Research Engineer &middot; IBM</div>
       <div class="focus">LLM Post-Training &middot; Agentic RL &middot; Environment Simulation</div>
-      <p class="bio">I work on RL post-training for language models and agents, and on stateful simulated environments and harnesses for training and evaluating them. I was a Research Assistant at Microsoft Research India from 2013 to 2015 and have been at IBM Research since 2016. My work has appeared at AISTATS, SIGMOD, CVPR, UAI, AAAI and PLDI.</p>
-      <p class="bio">Happy to chat about RL post-training, agentic environments or related work. Email is the best way to reach me: <span id="email-slot"><button class="email-btn" type="button" onclick="revealEmail()">Show email</button></span>.</p>
-      <div class="social">
-        <a href="https://github.com/deepakvijaykee">GitHub</a>
-        <a href="https://scholar.google.com/citations?user=pZRgP9EAAAAJ&hl=en">Google Scholar</a>
-        <a href="https://research.ibm.com/people/deepak-vijaykeerthy">IBM Research</a>
-        <a href="https://x.com/deepakvijayke">Twitter / X</a>
+      <div class="bio-wrap">
+        <p class="bio">I work on <strong>RL post-training for language models and agents</strong>, and on <strong>stateful simulated environments and harnesses</strong> for training and evaluating them. I was a Research Assistant at Microsoft Research India from 2013 to 2015 and have been at IBM Research since 2016. My work has appeared at AISTATS, SIGMOD, CVPR, UAI, AAAI and PLDI.</p>
+        <p class="bio">Happy to chat about RL post-training, agentic environments or related work. Email is the best way to reach me: <span id="email-slot"><button class="email-btn" type="button" onclick="revealEmail()">Show email</button>.</span></p>
       </div>
-    </div>
-  </div>
-
-  <div class="recent" aria-label="Recent updates">
-    <div class="recent-label">Recent</div>
-    <ul>
-      <li><span class="tag">AISTATS 2026</span><span><a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">From Cells to Sentences</a> (treating tables as a modality for LLMs)</span></li>
-      <li><span class="tag">SIGMOD 2026</span><span><a href="https://dl.acm.org/doi/10.1145/3788853.3801613">Root-Cause Diagnosis for ETL Pipelines</a> (Demo Track), deployed in IBM watsonx.data integration</span></li>
-      <li><span class="tag">Under review</span><span>DataBench, an execution-verified pipeline remediation benchmark (KDD 2027)</span></li>
-    </ul>
-  </div>
-
-  <section id="research">
-    <h2>Current Research</h2>
-
-    <div class="group">RLVR post-training</div>
-    <div class="entry-list">
-      <div class="entry lead-entry">
-        <div class="head"><span class="title">Value signals in critic-free RLVR</span><span class="pill">In Progress</span></div>
-        <p>Critic-free RLVR recipes like GRPO drop PPO's value network to save memory and simplify distributed training. Every token in a rollout then receives the same sequence-level advantage. Dropping the critic removes any running estimate of prefix value, the conditional probability that a partial trajectory will pass the verifier. You can't read that off next-token log-probabilities, since high-likelihood continuations routinely fail verification. Without a prefix-level signal, token credit stays flat across long reasoning traces and rollout compute is allocated blindly across prefixes. Policies trained this way are also poorly calibrated when their own derivation breaks down. I'm studying how to recover prefix-level value estimates inside single-model RLVR without a separate critic or changes to the rollout and training stack.</p>
-      </div>
-    </div>
-
-    <div class="group">Agentic RL, environments and harnesses</div>
-    <div class="entry-list">
-      <div class="entry">
-        <div class="head"><span class="title">Stateful simulated environments for agentic RL</span><span class="pill">In Progress</span></div>
-        <p>Training or evaluating enterprise agents with RL requires environments that reproduce coupled stateful services such as databases, job schedulers and APIs. Tool calls mutate underlying state and change later observations, so rollouts have to run online. Pure LLM simulators still lose track of evolving state over multi-turn episodes: write side effects disappear or invariants break, and online RL exploits any inconsistency that raises reward. Since observational equivalence only needs to hold at the tool interface, we learn that interface from execution traces and back each component with a real service, a deterministic stub or an LLM simulator depending on its state coupling and observability. The hard problem is keeping state invariants consistent across those components over long-horizon RL rollouts.</p>
-      </div>
-      <div class="entry">
-        <div class="head"><span class="title">Co-evolving the environment with the agent</span><span class="pill">In Progress</span></div>
-        <p>Under online RL, a fixed task distribution loses training signal as prompts saturate to zero reward variance, so the environment has to co-adapt with the policy. We study this with multi-turn search agents, where environment priors bias policy behavior as much as task difficulty does. Under partial observability, an agent that has retrieved three matching customer records can't infer from those observations whether a fourth exists, so stopping is a decision over unseen state. Policies trained with outcome rewards tend to stop too early. Our hypothesis is that they memorize the base rates of the training distribution: when missing records are rare in training, early stopping maximizes expected reward minus step cost. We're studying how to adapt training environments so stopping depends on gathered observations and search coverage even as base rates shift.</p>
-      </div>
-      <div class="entry">
-        <div class="head"><span class="title">Co-evolving the harness with the model</span><span class="pill">In Progress</span></div>
-        <p>An agent's harness covers its tool schemas, observation formatting, memory and context management. Changes to the harness often move performance as much as another round of RL, yet harnesses are usually built by hand and frozen during training. Each choice encodes a prior about model failure modes: scaffolding that helps one checkpoint can bottleneck a stronger one, and baking search or verification heuristics into tools removes the gradient pressure for the policy to learn them. Our hypothesis is that scaffolding works best as a temporary curriculum aid, added between RL rounds where the policy plateaus and ablated once the policy learns it. What remains after ablation would show which deterministic compute and external state are better kept outside the weights.</p>
-      </div>
+      <ul class="social" aria-label="Profiles">
+        <li><a href="https://github.com/deepakvijaykee">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=pZRgP9EAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://research.ibm.com/people/deepak-vijaykeerthy">IBM Research</a></li>
+        <li><a href="https://x.com/deepakvijayke">Twitter / X</a></li>
+      </ul>
     </div>
   </section>
 
-  <section id="code">
-    <h2>Code</h2>
-    <div class="entry-list">
-      <div class="entry">
-        <div class="head"><a class="title" href="https://github.com/deepakvijaykee/rl-experiments"><code>rl-experiments</code></a></div>
-        <p>Post-training papers are usually grouped by objective family, though training dynamics are governed by choices below that level: gradient weighting and granularity, off-policy replay lag, within-group reward variance and proxy-reward stability. Methods in the same family can disagree on any of these. <code>rl-experiments</code> isolates them in small PyTorch sandboxes where you can inspect raw policy gradients directly, so failure modes that take days to appear at scale reproduce on a single GPU.</p>
+  <section class="band recent-band" aria-labelledby="recent-heading">
+    <div class="rail">
+      <h2 id="recent-heading">Recent</h2>
+    </div>
+    <div class="content">
+      <ul class="recent-list">
+        <li>
+          <span class="recent-tag">AISTATS 2026</span>
+          <span class="recent-text"><a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">From Cells to Sentences</a> (treating tables as a modality for LLMs)</span>
+        </li>
+        <li>
+          <span class="recent-tag">SIGMOD 2026</span>
+          <span class="recent-text"><a href="https://dl.acm.org/doi/10.1145/3788853.3801613">Root-Cause Diagnosis for ETL Pipelines</a> (Demo Track), deployed in IBM watsonx.data integration</span>
+        </li>
+        <li>
+          <span class="recent-tag">Under review</span>
+          <span class="recent-text">DataBench, an execution-verified pipeline remediation benchmark (KDD 2027)</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="code" aria-labelledby="code-heading">
+    <div class="rail">
+      <h2 id="code-heading">Code</h2>
+    </div>
+    <div class="content">
+      <article class="item">
+        <div class="item-head">
+          <h3 class="item-title"><a class="repo-link" href="https://github.com/deepakvijaykee/rl-experiments"><code>rl-experiments</code></a></h3>
+        </div>
+        <p class="prose">Post-training papers are usually grouped by objective family, though training dynamics are governed by choices below that level: gradient weighting and granularity, off-policy replay lag, within-group reward variance and proxy-reward stability. Methods in the same family can disagree on any of these. <code>rl-experiments</code> isolates them in <strong>small PyTorch sandboxes where you can inspect raw policy gradients directly</strong>, so failure modes that take days to appear at scale reproduce on a single GPU.</p>
         <ul class="findings">
-          <li>In group-relative RL, a prompt contributes non-zero policy gradient only when its rollouts have non-zero reward variance (neither all-pass nor all-fail). Pretraining, SFT, curricula, larger group sizes and distillation each shift a different boundary of that learnable band, so they aren't interchangeable fixes for sparse reward.</li>
-          <li>In controlled sandboxes, GRPO's entropy collapse traces upstream of PPO clipping to group standard-deviation normalization. When rollouts in a group nearly agree, dividing by the group std inflates noise into a full-scale step. Tightening the clip ratio barely slows the collapse, while removing std scaling (as in Dr. GRPO) suppresses it. Whether the same mechanism dominates at scale is the next thing to test.</li>
-          <li>Finer-grained credit assignment (token-level or over tree rollouts) only redistributes advantage from existing reward contrast and can't create gradient where outcome reward is constant; creating signal requires reward shaping. In replay runs, policy lag (sample age) drives instability more directly than buffer size.</li>
-          <li>Auditing multi-turn chess rollouts on a veRL FSDP worker showed that replaying recorded opponent moves after an early policy mistake leaves terminal outcome reward unchanged, even though nearly a third of solver actions (60% on the longest puzzles) occur on already-lost board states.</li>
+          <li>In group-relative RL, a prompt contributes non-zero policy gradient only when its rollouts have <strong>non-zero reward variance</strong> (neither all-pass nor all-fail). Pretraining, SFT, curricula, larger group sizes and distillation each shift a different boundary of that learnable band, so they aren't interchangeable fixes for sparse reward.</li>
+          <li>In controlled sandboxes, GRPO's entropy collapse traces upstream of PPO clipping to <strong>group standard-deviation normalization</strong>. When rollouts in a group nearly agree, dividing by the group std inflates noise into a full-scale step. Tightening the clip ratio barely slows the collapse, while removing std scaling (as in <strong>Dr. GRPO</strong>) suppresses it. Whether the same mechanism dominates at scale is the next thing to test.</li>
+          <li>Finer-grained credit assignment (token-level or over tree rollouts) only <strong>redistributes advantage from existing reward contrast</strong> and can't create gradient where outcome reward is constant; creating signal requires reward shaping. In replay runs, <strong>policy lag (sample age)</strong> drives instability more directly than buffer size.</li>
+          <li>Auditing multi-turn chess rollouts on a <strong>veRL FSDP worker</strong> showed that replaying recorded opponent moves after an early policy mistake leaves terminal outcome reward unchanged, even though <strong>nearly a third of solver actions (60% on the longest puzzles)</strong> occur on already-lost board states.</li>
         </ul>
-      </div>
-      <div class="entry">
-        <div class="head"><a class="title" href="https://github.com/deepakvijaykee/minilab"><code>minilab</code></a></div>
-        <p><code>minilab</code> runs a complete post-training stack (pretraining, SFT, preference optimization and RLVR) on a single laptop GPU, with eight RL objectives sharing one rollout loop so objective differences are isolated from infra changes. The study built on it treats sparse-reward RL as an information problem before an optimization problem, since policy gradient can only reinforce trajectories the policy samples with non-zero probability and the verifier separates from surrounding failures.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3 class="item-title"><a class="repo-link" href="https://github.com/deepakvijaykee/minilab"><code>minilab</code></a></h3>
+        </div>
+        <p class="prose"><code>minilab</code> runs a <strong>complete post-training stack</strong> (pretraining, SFT, preference optimization and RLVR) on a single laptop GPU, with eight RL objectives sharing one rollout loop so objective differences are isolated from infra changes. The study built on it treats sparse-reward RL as an information problem before an optimization problem, since policy gradient can only reinforce trajectories the policy samples with non-zero probability and the verifier separates from surrounding failures.</p>
         <ul class="findings">
-          <li>On a multi-step tool-use task, online RL training reward rose while held-out reward dropped until SFT covered full trajectories with intermediate tool outputs (plus replay to prevent forgetting). Once SFT brought the task into a learnable regime, 20 steps of RL beat matched <code>lr=0</code> controls across all five seeds.</li>
-          <li>Streaming the backward pass across multi-turn rollout stages cut peak VRAM from ~22 GB (OOM on an L4) to under 5 GB without changing the gradient. Across the eight RL objectives, advantage normalization choices moved response length much more than <code>pass@4</code>.</li>
+          <li>On a multi-step tool-use task, online RL training reward rose while held-out reward dropped until <strong>SFT covered full trajectories with intermediate tool outputs</strong> (plus replay to prevent forgetting). Once SFT brought the task into a learnable regime, 20 steps of RL <strong>beat matched <code>lr=0</code> controls across all five seeds</strong>.</li>
+          <li>Streaming the backward pass across multi-turn rollout stages <strong>cut peak VRAM from ~22 GB (OOM on an L4) to under 5 GB without changing the gradient</strong>. Across the eight RL objectives, advantage normalization choices moved response length much more than <code>pass@4</code>.</li>
         </ul>
-      </div>
+      </article>
     </div>
   </section>
 
-  <section id="notes">
-    <h2>Notes</h2>
-    <ul class="notes">
-      <li><a href="https://github.com/deepakvijaykee/rl-experiments#how-i-think-about-the-space-of-choices">How I think about the design space of post-training RL</a><span class="src">rl-experiments</span></li>
-      <li><a href="https://github.com/deepakvijaykee/rl-experiments/blob/main/learnability_sandbox/README.md">Reward contrast and the learnability boundary in group-relative RL</a><span class="src">learnability sandbox</span></li>
-      <li><a href="https://github.com/deepakvijaykee/rl-experiments#grpos-entropy-collapse-lives-in-the-standardization-upstream-of-the-clip">GRPO entropy collapse upstream of clipping</a><span class="src">rl-experiments</span></li>
-      <li><a href="https://github.com/deepakvijaykee/rl-experiments/blob/main/rlm_grpo/README.md">Credit assignment over tree rollouts in recursive GRPO</a><span class="src">rlm_grpo</span></li>
-      <li><a href="https://github.com/deepakvijaykee/minilab/blob/main/research/README.md">When does verifier-guided RL help a small tool-using model?</a><span class="src">minilab</span></li>
-    </ul>
+  <section class="band" id="notes" aria-labelledby="notes-heading">
+    <div class="rail">
+      <h2 id="notes-heading">Notes</h2>
+    </div>
+    <div class="content">
+      <ul class="notes-list">
+        <li><a href="https://github.com/deepakvijaykee/rl-experiments#how-i-think-about-the-space-of-choices">How I think about the design space of post-training RL</a><span class="src">rl-experiments</span></li>
+        <li><a href="https://github.com/deepakvijaykee/rl-experiments/blob/main/learnability_sandbox/README.md">Reward contrast and the learnability boundary in group-relative RL</a><span class="src">learnability sandbox</span></li>
+        <li><a href="https://github.com/deepakvijaykee/rl-experiments#grpos-entropy-collapse-lives-in-the-standardization-upstream-of-the-clip">GRPO entropy collapse upstream of clipping</a><span class="src">rl-experiments</span></li>
+        <li><a href="https://github.com/deepakvijaykee/rl-experiments/blob/main/rlm_grpo/README.md">Credit assignment over tree rollouts in recursive GRPO</a><span class="src">rlm_grpo</span></li>
+        <li><a href="https://github.com/deepakvijaykee/minilab/blob/main/research/README.md">When does verifier-guided RL help a small tool-using model?</a><span class="src">minilab</span></li>
+      </ul>
+    </div>
   </section>
 
-  <section id="publications">
-    <h2>Selected Publications</h2>
-
-    <div class="featured">
-      <a class="fig" href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html"><img src="images/aistats-fig.png" alt="Three-stage framework: denoising, grounding, task supervision" loading="lazy"></a>
-      <div>
-        <div class="label">AISTATS 2026</div>
-        <div class="feat-title"><a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">From Cells to Sentences: An End-to-End Framework for Table Understanding</a></div>
-        <div class="authors"><span class="me">Deepak Vijaykeerthy</span>, Arvind Agarwal</div>
-        <p>Flattening tables into text loses their row-column structure and makes LLMs brittle to real-world noise like renamed headers, missing cells or shuffled rows and columns. Instead, we treat tables as their own modality and split understanding into three stages: pretrain structure-aware encoders on corrupted tables so representations hold up under schema noise, compress the table into fixed slots grounded in supporting text, and fuse those slots into an LLM for reasoning without external SQL tools. Across eight table benchmarks, this beats prior tool-free methods, runs faster on large tables, and stays stable under header corruption and row/column shuffling where direct fine-tuning drops sharply.</p>
-        <div class="plinks"><a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">Paper</a><a href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/vijaykeerthy26a/vijaykeerthy26a.pdf">PDF</a></div>
-      </div>
+  <section class="band" id="research" aria-labelledby="research-heading">
+    <div class="rail">
+      <h2 id="research-heading">Current Research</h2>
     </div>
+    <div class="content">
+      <div class="group">RLVR post-training</div>
+      <article class="item lead-entry">
+        <div class="item-head">
+          <h3 class="item-title">Value signals in critic-free RLVR</h3>
+          <span class="status">In Progress</span>
+        </div>
+        <p class="prose">Critic-free RLVR recipes like GRPO drop PPO's value network to save memory and simplify distributed training. Every token in a rollout then receives the same sequence-level advantage. Dropping the critic removes any running estimate of prefix value, the conditional probability that a partial trajectory will pass the verifier. You can't read that off next-token log-probabilities, since high-likelihood continuations routinely fail verification. Without a prefix-level signal, token credit stays flat across long reasoning traces and rollout compute is allocated blindly across prefixes. Policies trained this way are also poorly calibrated when their own derivation breaks down. I'm studying how to <strong>recover prefix-level value estimates inside single-model RLVR without a separate critic</strong> or changes to the rollout and training stack.</p>
+      </article>
 
-    <div class="featured">
-      <a class="fig" href="https://dl.acm.org/doi/10.1145/3788853.3801613"><img src="images/sigmod-fig.png" alt="Multi-agent ETL diagnosis architecture" loading="lazy"></a>
-      <div>
-        <div class="label">ACM SIGMOD 2026 &middot; Demo Track &middot; Deployed in production</div>
-        <div class="feat-title"><a href="https://dl.acm.org/doi/10.1145/3788853.3801613">Root-Cause Diagnosis with Remediation Recommendations for ETL Pipelines via LLM-Based Reasoning</a></div>
-        <div class="authors"><span class="me">Deepak Vijaykeerthy*</span>, Rajmohan C*, Arvind Agarwal, Avirup Saha, Sameep Mehta, et al. (*equal contribution)</div>
-        <p>Existing observability tools expose logs, schemas and pipeline graphs in isolation, so errors that propagate across stages (an upstream divide-by-zero silently becoming a NULL and tripping a NOT NULL constraint at the final sink) often get patched at the symptom. We built a multi-agent system modeled on how data engineers debug in practice, separating where an error surfaces from where it originated. It first classifies the failure against a practitioner-derived taxonomy to set the diagnostic path (tracing column lineage and transformation logic for data issues, or credentials and query semantics for connection and SQL failures) and reconstructs the causal chain upstream through the flow. From that root cause, it proposes ranked fixes grounded in pipeline artifacts so engineers can weigh operational trade-offs instead of applying blind auto-patches. It runs in production in IBM watsonx.data integration on DataStage pipelines.</p>
-        <div class="plinks"><a href="https://dl.acm.org/doi/10.1145/3788853.3801613">Paper</a><a href="https://youtu.be/6d6u8nhlyqs">Video</a></div>
-      </div>
+      <div class="group">Agentic RL, environments and harnesses</div>
+      <article class="item">
+        <div class="item-head">
+          <h3 class="item-title">Stateful simulated environments for agentic RL</h3>
+          <span class="status">In Progress</span>
+        </div>
+        <p class="prose">Training or evaluating enterprise agents with RL requires environments that reproduce coupled stateful services such as databases, job schedulers and APIs. Tool calls mutate underlying state and change later observations, so rollouts have to run online. Pure LLM simulators still lose track of evolving state over multi-turn episodes: write side effects disappear or invariants break, and online RL exploits any inconsistency that raises reward. Since observational equivalence only needs to hold at the tool interface, we learn that interface from execution traces and back each component with a <strong>real service, a deterministic stub or an LLM simulator</strong> depending on its state coupling and observability. The hard problem is <strong>keeping state invariants consistent across those components over long-horizon RL rollouts</strong>.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3 class="item-title">Co-evolving the environment with the agent</h3>
+          <span class="status">In Progress</span>
+        </div>
+        <p class="prose">Under online RL, a fixed task distribution loses training signal as prompts saturate to zero reward variance, so the environment has to co-adapt with the policy. We study this with multi-turn search agents, where environment priors bias policy behavior as much as task difficulty does. Under partial observability, an agent that has retrieved three matching customer records can't infer from those observations whether a fourth exists, so stopping is a decision over unseen state. Policies trained with outcome rewards tend to stop too early. Our hypothesis is that they memorize the base rates of the training distribution: when missing records are rare in training, early stopping maximizes expected reward minus step cost. We're studying how to adapt training environments so <strong>stopping depends on gathered observations and search coverage even as base rates shift</strong>.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3 class="item-title">Co-evolving the harness with the model</h3>
+          <span class="status">In Progress</span>
+        </div>
+        <p class="prose">An agent's harness covers its tool schemas, observation formatting, memory and context management. Changes to the harness often move performance as much as another round of RL, yet harnesses are usually built by hand and frozen during training. Each choice encodes a prior about model failure modes: scaffolding that helps one checkpoint can bottleneck a stronger one, and baking search or verification heuristics into tools removes the gradient pressure for the policy to learn them. Our hypothesis is that <strong>scaffolding works best as a temporary curriculum aid</strong>, added between RL rounds where the policy plateaus and ablated once the policy learns it. What remains after ablation would show which deterministic compute and external state are better kept outside the weights.</p>
+      </article>
     </div>
-
-    <ul class="pub-list">
-      <li>
-        <span class="year">2026</span>
-        <div>
-          <div class="pt">DataBench: A Benchmark Dataset to Evaluate Agents for Data Pipeline Remediation</div>
-          <div class="pa">Ritwik Chaudhuri, <span class="me">Deepak Vijaykeerthy</span>, Avirup Saha, Arvind Agarwal, Kushal Mukherjee, Sameep Mehta</div>
-          <div class="pd">Most data-agent benchmarks test building pipelines from a clean spec, while production work is mostly repair: inferring what a broken pipeline was meant to do from its code, failed logs and database state without silently corrupting data. DataBench tests this across 86 fault-injected Airflow and PostgreSQL cases in nine categories, where a fix counts only if the repaired pipeline executes and matches the exact ground-truth output table. Current LLM agents solve about 30%, handling surface connection or schema mismatches much better than data-semantic faults like missing values, format errors and constraint violations, where agents often make the pipeline run again while silently producing the wrong table.</div>
-          <div class="pv">Under review at KDD 2027</div>
-        </div>
-      </li>
-      <li>
-        <span class="year">2024</span>
-        <div>
-          <div class="pt"><a href="https://arxiv.org/abs/2409.04041">On Evaluation of Vision Datasets and Models using Human Competency Frameworks</a></div>
-          <div class="pa">Rahul Ramachandran, Tejal Kulkarni, Charchit Sharma, <span class="me">Deepak Vijaykeerthy</span>, Vineeth N. Balasubramanian</div>
-          <div class="pv">DMLR Workshop, ICML 2024</div>
-        </div>
-      </li>
-      <li>
-        <span class="year">2022</span>
-        <div>
-          <div class="pt"><a href="https://doi.org/10.1109/CVPR52688.2022.01004">A Framework for Learning Ante-hoc Explainable Models via Concepts</a></div>
-          <div class="pa">Anirban Sarkar, <span class="me">Deepak Vijaykeerthy</span>, Anindya Sarkar, Vineeth N. Balasubramanian</div>
-          <div class="pv">CVPR 2022</div>
-        </div>
-      </li>
-      <li>
-        <span class="year">2020</span>
-        <div>
-          <div class="pt"><a href="https://arxiv.org/abs/2006.11737">Verifying Individual Fairness in Machine Learning Models</a></div>
-          <div class="pa">Philips George John, <span class="me">Deepak Vijaykeerthy</span>, Diptikalyan Saha</div>
-          <div class="pv">UAI 2020</div>
-        </div>
-      </li>
-      <li>
-        <span class="year">2020</span>
-        <div>
-          <div class="pt"><a href="https://doi.org/10.1609/aaai.v34i04.5926">An ADMM Based Framework for AutoML Pipeline Configuration</a></div>
-          <div class="pa">Sijia Liu, Parikshit Ram, <span class="me">Deepak Vijaykeerthy</span>, Djallel Bouneffouf, Gregory Bramble, Horst Samulowitz, Dakuo Wang, Andrew Conn, Alexander G. Gray</div>
-          <div class="pv">AAAI 2020 &middot; Shipped in <a href="https://www.ibm.com/products/watson-studio/autoai">IBM Watson Studio AutoAI</a></div>
-        </div>
-      </li>
-      <li>
-        <span class="year">2019</span>
-        <div>
-          <div class="pt"><a href="https://doi.org/10.1109/IJCNN.2019.8851970">Hardening Deep Neural Networks via Adversarial Model Cascades</a></div>
-          <div class="pa"><span class="me">Deepak Vijaykeerthy</span>, Anshuman Suri, Sameep Mehta, Ponnurangam Kumaraguru</div>
-          <div class="pv">IJCNN 2019</div>
-        </div>
-      </li>
-      <li>
-        <span class="year">2015</span>
-        <div>
-          <div class="pt"><a href="https://doi.org/10.1145/2737924.2737982">Efficient Synthesis of Probabilistic Programs</a></div>
-          <div class="pa">Aditya V. Nori, Sherjil Ozair, Sriram K. Rajamani, <span class="me">Deepak Vijaykeerthy</span></div>
-          <div class="pv">PLDI 2015</div>
-        </div>
-      </li>
-    </ul>
-    <p class="more">Full list on <a href="https://scholar.google.com/citations?user=pZRgP9EAAAAJ&hl=en">Google Scholar</a> and <a href="https://dblp.org/pid/163/3171.html">DBLP</a>.</p>
   </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <ul class="exp">
-      <li>
-        <div><span class="org">IBM Research</span> <span class="what">&middot; Research Engineer &middot; 2016 to present</span></div>
-        <div class="exp-d">My primary thread at IBM is stateful simulated environments and harnesses for agentic RL, alongside continued pretraining, SFT and RLVR post-training on models up to 30B. Earlier I built foundation models for tabular data and LLM agents for data engineering, one of which shipped in watsonx.data integration. Before that I worked on fairness verification, explainability, adversarial robustness, test generation for ML systems and AutoML (shipped in IBM Watson Studio AutoAI).</div>
-      </li>
-      <li>
-        <div><span class="org">Microsoft Research India</span> <span class="what">&middot; Research Assistant &middot; 2013 to 2015</span></div>
-        <div class="exp-d">I worked on probabilistic program synthesis using Metropolis-Hastings with symbolic Mixture-of-Gaussians likelihoods (PLDI 2015) and on causal debugging of ML classifiers (arXiv 2016).</div>
-      </li>
-    </ul>
+  <section class="band" id="publications" aria-labelledby="publications-heading">
+    <div class="rail">
+      <h2 id="publications-heading">Selected Publications</h2>
+    </div>
+    <div class="content">
+      <article class="featured">
+        <h3><a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">From Cells to Sentences: An End-to-End Framework for Table Understanding</a></h3>
+        <div class="pub-meta">
+          <div class="authors"><span class="me">Deepak Vijaykeerthy</span>, Arvind Agarwal</div>
+          <div class="venue">AISTATS 2026</div>
+        </div>
+        <button class="fig-trigger" type="button" onclick="openFigure(this)" data-src="images/aistats-fig.png" data-caption="Three-stage framework: denoising, grounding, task supervision" aria-label="Enlarge figure: Three-stage framework: denoising, grounding, task supervision">
+          <img src="images/aistats-fig.png" alt="Three-stage framework: denoising, grounding, task supervision" width="1363" height="773" decoding="async">
+          <span class="fig-caption"><span>Three-stage framework: denoising, grounding, task supervision</span><span class="fig-zoom">Enlarge</span></span>
+        </button>
+        <p class="prose">Flattening tables into text loses their row-column structure and makes LLMs brittle to real-world noise like renamed headers, missing cells or shuffled rows and columns. Instead, we <strong>treat tables as their own modality</strong> and split understanding into three stages: pretrain structure-aware encoders on corrupted tables so representations hold up under schema noise, compress the table into fixed slots grounded in supporting text, and fuse those slots into an LLM for reasoning without external SQL tools. Across eight table benchmarks, this <strong>beats prior tool-free methods, runs faster on large tables, and stays stable under header corruption and row/column shuffling</strong> where direct fine-tuning drops sharply.</p>
+        <div class="plinks">
+          <a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">Paper</a>
+          <a href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/vijaykeerthy26a/vijaykeerthy26a.pdf">PDF</a>
+        </div>
+      </article>
+
+      <article class="featured">
+        <h3><a href="https://dl.acm.org/doi/10.1145/3788853.3801613">Root-Cause Diagnosis with Remediation Recommendations for ETL Pipelines via LLM-Based Reasoning</a></h3>
+        <div class="pub-meta">
+          <div class="authors"><span class="me">Deepak Vijaykeerthy*</span>, Rajmohan C*, Arvind Agarwal, Avirup Saha, Sameep Mehta, et al. (*equal contribution)</div>
+          <div class="venue">ACM SIGMOD 2026 &middot; Demo Track &middot; Deployed in production</div>
+        </div>
+        <button class="fig-trigger" type="button" onclick="openFigure(this)" data-src="images/sigmod-fig.png" data-caption="Multi-agent ETL diagnosis architecture" aria-label="Enlarge figure: Multi-agent ETL diagnosis architecture">
+          <img src="images/sigmod-fig.png" alt="Multi-agent ETL diagnosis architecture" width="873" height="582" decoding="async">
+          <span class="fig-caption"><span>Multi-agent ETL diagnosis architecture</span><span class="fig-zoom">Enlarge</span></span>
+        </button>
+        <p class="prose">Existing observability tools expose logs, schemas and pipeline graphs in isolation, so errors that propagate across stages (an upstream divide-by-zero silently becoming a NULL and tripping a NOT NULL constraint at the final sink) often get patched at the symptom. We built a multi-agent system modeled on how data engineers debug in practice, <strong>separating where an error surfaces from where it originated</strong>. It first classifies the failure against a practitioner-derived taxonomy to set the diagnostic path (tracing column lineage and transformation logic for data issues, or credentials and query semantics for connection and SQL failures) and reconstructs the causal chain upstream through the flow. From that root cause, it proposes ranked fixes grounded in pipeline artifacts so engineers can weigh operational trade-offs instead of applying blind auto-patches. It <strong>runs in production in IBM watsonx.data integration on DataStage pipelines</strong>.</p>
+        <div class="plinks">
+          <a href="https://dl.acm.org/doi/10.1145/3788853.3801613">Paper</a>
+          <a href="https://youtu.be/6d6u8nhlyqs">Video</a>
+        </div>
+      </article>
+
+      <ul class="pub-list">
+        <li>
+          <span class="year">2026</span>
+          <div>
+            <div class="pt">DataBench: A Benchmark Dataset to Evaluate Agents for Data Pipeline Remediation</div>
+            <div class="pa">Ritwik Chaudhuri, <span class="me">Deepak Vijaykeerthy</span>, Avirup Saha, Arvind Agarwal, Kushal Mukherjee, Sameep Mehta</div>
+            <div class="pv">Under review at KDD 2027</div>
+            <div class="pd">Most data-agent benchmarks test building pipelines from a clean spec, while production work is mostly repair: inferring what a broken pipeline was meant to do from its code, failed logs and database state without silently corrupting data. DataBench tests this across <strong>86 fault-injected Airflow and PostgreSQL cases</strong> in nine categories, where a fix counts only if the repaired pipeline executes and matches the exact ground-truth output table. <strong>Current LLM agents solve about 30%</strong>, handling surface connection or schema mismatches much better than data-semantic faults like missing values, format errors and constraint violations, where agents often make the pipeline run again while silently producing the wrong table.</div>
+          </div>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          <div>
+            <div class="pt"><a href="https://arxiv.org/abs/2409.04041">On Evaluation of Vision Datasets and Models using Human Competency Frameworks</a></div>
+            <div class="pa">Rahul Ramachandran, Tejal Kulkarni, Charchit Sharma, <span class="me">Deepak Vijaykeerthy</span>, Vineeth N. Balasubramanian</div>
+            <div class="pv">DMLR Workshop, ICML 2024</div>
+          </div>
+        </li>
+        <li>
+          <span class="year">2022</span>
+          <div>
+            <div class="pt"><a href="https://doi.org/10.1109/CVPR52688.2022.01004">A Framework for Learning Ante-hoc Explainable Models via Concepts</a></div>
+            <div class="pa">Anirban Sarkar, <span class="me">Deepak Vijaykeerthy</span>, Anindya Sarkar, Vineeth N. Balasubramanian</div>
+            <div class="pv">CVPR 2022</div>
+          </div>
+        </li>
+        <li>
+          <span class="year">2020</span>
+          <div>
+            <div class="pt"><a href="https://arxiv.org/abs/2006.11737">Verifying Individual Fairness in Machine Learning Models</a></div>
+            <div class="pa">Philips George John, <span class="me">Deepak Vijaykeerthy</span>, Diptikalyan Saha</div>
+            <div class="pv">UAI 2020</div>
+          </div>
+        </li>
+        <li>
+          <span class="year">2020</span>
+          <div>
+            <div class="pt"><a href="https://doi.org/10.1609/aaai.v34i04.5926">An ADMM Based Framework for AutoML Pipeline Configuration</a></div>
+            <div class="pa">Sijia Liu, Parikshit Ram, <span class="me">Deepak Vijaykeerthy</span>, Djallel Bouneffouf, Gregory Bramble, Horst Samulowitz, Dakuo Wang, Andrew Conn, Alexander G. Gray</div>
+            <div class="pv">AAAI 2020 &middot; Shipped in <a href="https://www.ibm.com/products/watson-studio/autoai">IBM Watson Studio AutoAI</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="year">2019</span>
+          <div>
+            <div class="pt"><a href="https://doi.org/10.1109/IJCNN.2019.8851970">Hardening Deep Neural Networks via Adversarial Model Cascades</a></div>
+            <div class="pa"><span class="me">Deepak Vijaykeerthy</span>, Anshuman Suri, Sameep Mehta, Ponnurangam Kumaraguru</div>
+            <div class="pv">IJCNN 2019</div>
+          </div>
+        </li>
+        <li>
+          <span class="year">2015</span>
+          <div>
+            <div class="pt"><a href="https://doi.org/10.1145/2737924.2737982">Efficient Synthesis of Probabilistic Programs</a></div>
+            <div class="pa">Aditya V. Nori, Sherjil Ozair, Sriram K. Rajamani, <span class="me">Deepak Vijaykeerthy</span></div>
+            <div class="pv">PLDI 2015</div>
+          </div>
+        </li>
+      </ul>
+      <p class="more">Full list on <a href="https://scholar.google.com/citations?user=pZRgP9EAAAAJ&amp;hl=en">Google Scholar</a> and <a href="https://dblp.org/pid/163/3171.html">DBLP</a>.</p>
+    </div>
+  </section>
+
+  <section class="band" id="experience" aria-labelledby="experience-heading">
+    <div class="rail">
+      <h2 id="experience-heading">Experience</h2>
+    </div>
+    <div class="content">
+      <ul class="exp-list">
+        <li>
+          <div class="exp-head">
+            <span class="org">IBM Research</span>
+            <span class="what">&middot; Research Engineer &middot; 2016 to present</span>
+          </div>
+          <div class="exp-d">My primary thread at IBM is stateful simulated environments and harnesses for agentic RL, alongside continued pretraining, SFT and RLVR post-training on <strong>models up to 30B</strong>. Earlier I built foundation models for tabular data and LLM agents for data engineering, one of which <strong>shipped in watsonx.data integration</strong>. Before that I worked on fairness verification, explainability, adversarial robustness, test generation for ML systems and AutoML (<strong>shipped in IBM Watson Studio AutoAI</strong>).</div>
+        </li>
+        <li>
+          <div class="exp-head">
+            <span class="org">Microsoft Research India</span>
+            <span class="what">&middot; Research Assistant &middot; 2013 to 2015</span>
+          </div>
+          <div class="exp-d">I worked on probabilistic program synthesis using Metropolis-Hastings with symbolic Mixture-of-Gaussians likelihoods (PLDI 2015) and on causal debugging of ML classifiers (arXiv 2016).</div>
+        </li>
+      </ul>
+    </div>
   </section>
 
 </main>
 
-<footer>&copy; 2026 Deepak Vijaykeerthy</footer>
+<footer class="site-footer">
+  <span>&copy; 2026 Deepak Vijaykeerthy</span>
+  <a href="#about">Back to top</a>
+</footer>
+
+<dialog class="fig-dialog" id="fig-dialog" aria-label="Enlarged publication figure">
+  <div class="dialog-bar">
+    <span id="dialog-caption"></span>
+    <button class="dialog-close" type="button" onclick="closeFigure()">Close</button>
+  </div>
+  <div class="dialog-body">
+    <img id="dialog-img" src="" alt="">
+  </div>
+</dialog>
 
 <script>
-function isDark(){
-  var d=document.documentElement.getAttribute('data-theme');
-  return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+
+function isDark() {
+  var d = document.documentElement.getAttribute('data-theme');
+  return d ? d === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 }
-function syncThemeButton(){
-  var b=document.getElementById('theme-btn');
-  if(b)b.textContent=isDark()?'Light':'Dark';
+
+function syncThemeButton() {
+  var dark = isDark();
+  var label = document.getElementById('theme-label');
+  var icon = document.getElementById('theme-icon');
+  if (label) label.textContent = dark ? 'Light' : 'Dark';
+  if (icon) icon.innerHTML = dark ? SUN_SVG : MOON_SVG;
 }
-function toggleTheme(){
-  var next=isDark()?'light':'dark';
-  document.documentElement.setAttribute('data-theme',next);
-  try{localStorage.setItem('theme',next);}catch(e){}
+
+function setTheme(next) {
+  var root = document.documentElement;
+  root.classList.add('theme-switching');
+  root.setAttribute('data-theme', next);
+  void root.offsetHeight;
+  root.classList.remove('theme-switching');
   syncThemeButton();
 }
-function revealEmail(){
-  var slot=document.getElementById('email-slot');
-  if(!slot)return;
-  var codes=[118,100,101,101,112,97,107,55,49,51,64,111,117,116,108,111,111,107,46,99,111,109];
-  var addr=String.fromCharCode.apply(null,codes);
-  var a=document.createElement('a');
-  a.href='mai'+'lto:'+addr;
-  a.textContent=addr;
-  slot.replaceChildren(a);
+
+function toggleTheme() {
+  var next = isDark() ? 'light' : 'dark';
+  setTheme(next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
 }
+
+function revealEmail() {
+  var slot = document.getElementById('email-slot');
+  if (!slot) return;
+  var codes = [118,100,101,101,112,97,107,55,49,51,64,111,117,116,108,111,111,107,46,99,111,109];
+  var addr = String.fromCharCode.apply(null, codes);
+  var a = document.createElement('a');
+  a.href = 'mai' + 'lto:' + addr;
+  a.textContent = addr;
+  var copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'copy-btn';
+  copyBtn.textContent = 'Copy';
+  copyBtn.onclick = function() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addr).then(function() {
+        copyBtn.textContent = 'Copied';
+        setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1800);
+      });
+    }
+  };
+  slot.replaceChildren(a, document.createTextNode('.'), copyBtn);
+}
+
+var figDialog = document.getElementById('fig-dialog');
+function openFigure(btn) {
+  if (!figDialog || !figDialog.showModal) {
+    window.open(btn.dataset.src, '_blank', 'noopener');
+    return;
+  }
+  var img = document.getElementById('dialog-img');
+  var cap = document.getElementById('dialog-caption');
+  img.src = btn.dataset.src;
+  img.alt = btn.dataset.caption || '';
+  cap.textContent = btn.dataset.caption || '';
+  figDialog.showModal();
+}
+
+function closeFigure() {
+  if (figDialog && figDialog.open) figDialog.close();
+}
+
+if (figDialog) {
+  figDialog.addEventListener('click', function(e) {
+    if (e.target === figDialog) closeFigure();
+  });
+}
+
+(function initHeaderAndSpy() {
+  var header = document.getElementById('site-header');
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav ul a[href^="#"]'));
+  var sections = links.map(function(a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+
+  function setActive(id) {
+    links.forEach(function(a) { a.classList.toggle('active', id && a.getAttribute('href') === id); });
+  }
+
+  function onScroll() {
+    var y = window.scrollY;
+    if (header) header.classList.toggle('scrolled', y > 8);
+    if (y < 220) {
+      setActive(null);
+      return;
+    }
+    var current = null;
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 24 && sections.length) {
+      current = '#' + sections[sections.length - 1].id;
+    } else {
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= 120) {
+          current = '#' + sections[i].id;
+        }
+      }
+    }
+    setActive(current);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
 syncThemeButton();
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncThemeButton);}catch(e){}
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeButton); } catch (e) {}
 </script>
 <script data-goatcounter="https://deepakvijayke.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
