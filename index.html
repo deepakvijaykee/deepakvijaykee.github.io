@@ -640,6 +640,10 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     max-width: 64ch;
   }
 
+  .pub-meta + .prose {
+    margin-top: 0.65rem;
+  }
+
   .authors {
     font-size: var(--text-sm);
     color: var(--muted);
@@ -1116,10 +1120,6 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     <div class="content">
       <ul class="recent-list">
         <li>
-          <span class="recent-tag">AISTATS 2026</span>
-          <span class="recent-text"><a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">From Cells to Sentences</a> (treating tables as a modality for LLMs)</span>
-        </li>
-        <li>
           <span class="recent-tag">SIGMOD 2026</span>
           <span class="recent-text"><a href="https://dl.acm.org/doi/10.1145/3788853.3801613">Root-Cause Diagnosis for ETL Pipelines</a> (Demo Track), deployed in IBM watsonx.data integration</span>
         </li>
@@ -1224,23 +1224,6 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
     </div>
     <div class="content">
       <article class="featured">
-        <h3><a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">From Cells to Sentences: An End-to-End Framework for Table Understanding</a></h3>
-        <div class="pub-meta">
-          <div class="authors"><span class="me">Deepak Vijaykeerthy</span>, Arvind Agarwal</div>
-          <div class="venue">AISTATS 2026</div>
-        </div>
-        <button class="fig-trigger" type="button" onclick="openFigure(this)" data-src="images/aistats-fig.png" data-caption="Three-stage framework: denoising, grounding, task supervision" aria-label="Enlarge figure: Three-stage framework: denoising, grounding, task supervision">
-          <img src="images/aistats-fig.png" alt="Three-stage framework: denoising, grounding, task supervision" width="1363" height="773" decoding="async">
-          <span class="fig-caption"><span>Three-stage framework: denoising, grounding, task supervision</span><span class="fig-zoom">Enlarge</span></span>
-        </button>
-        <p class="prose">Flattening tables into text loses their row-column structure and makes LLMs brittle to real-world noise like renamed headers, missing cells or shuffled rows and columns. Instead, we <strong>treat tables as their own modality</strong> and split understanding into three stages: pretrain structure-aware encoders on corrupted tables so representations hold up under schema noise, compress the table into fixed slots grounded in supporting text, and fuse those slots into an LLM for reasoning without external SQL tools. Across eight table benchmarks, this <strong>beats prior tool-free methods, runs faster on large tables, and stays stable under header corruption and row/column shuffling</strong> where direct fine-tuning drops sharply.</p>
-        <div class="plinks">
-          <a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">Paper</a>
-          <a href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/vijaykeerthy26a/vijaykeerthy26a.pdf">PDF</a>
-        </div>
-      </article>
-
-      <article class="featured">
         <h3><a href="https://dl.acm.org/doi/10.1145/3788853.3801613">Root-Cause Diagnosis with Remediation Recommendations for ETL Pipelines via LLM-Based Reasoning</a></h3>
         <div class="pub-meta">
           <div class="authors"><span class="me">Deepak Vijaykeerthy*</span>, Rajmohan C*, Arvind Agarwal, Avirup Saha, Sameep Mehta, et al. (*equal contribution)</div>
@@ -1257,16 +1240,29 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
         </div>
       </article>
 
+      <article class="featured">
+        <h3>DataBench: A Benchmark Dataset to Evaluate Agents for Data Pipeline Remediation</h3>
+        <div class="pub-meta">
+          <div class="authors">Ritwik Chaudhuri, <span class="me">Deepak Vijaykeerthy</span>, Avirup Saha, Arvind Agarwal, Kushal Mukherjee, Sameep Mehta</div>
+          <div class="venue">Under review at KDD 2027</div>
+        </div>
+        <p class="prose">Most data-agent benchmarks test building pipelines from a clean spec, while production work is mostly repair: inferring what a broken pipeline was meant to do from its code, failed logs and database state without silently corrupting data. DataBench tests this across <strong>86 fault-injected Airflow and PostgreSQL cases</strong> in nine categories, where a fix counts only if the repaired pipeline executes and matches the exact ground-truth output table. <strong>Current LLM agents solve about 30%</strong>, handling surface connection or schema mismatches much better than data-semantic faults like missing values, format errors and constraint violations, where agents often make the pipeline run again while silently producing the wrong table.</p>
+      </article>
+
+      <article class="featured">
+        <h3><a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">From Cells to Sentences: An End-to-End Framework for Table Understanding</a></h3>
+        <div class="pub-meta">
+          <div class="authors"><span class="me">Deepak Vijaykeerthy</span>, Arvind Agarwal</div>
+          <div class="venue">AISTATS 2026</div>
+        </div>
+        <p class="prose">Flattening tables into text loses their row-column structure and makes LLMs brittle to real-world noise like renamed headers, missing cells or shuffled rows and columns. Instead, we <strong>treat tables as their own modality</strong> and split understanding into three stages: pretrain structure-aware encoders on corrupted tables so representations hold up under schema noise, compress the table into fixed slots grounded in supporting text, and fuse those slots into an LLM for reasoning without external SQL tools. Across eight table benchmarks, this <strong>beats prior tool-free methods, runs faster on large tables, and stays stable under header corruption and row/column shuffling</strong> where direct fine-tuning drops sharply.</p>
+        <div class="plinks">
+          <a href="https://proceedings.mlr.press/v300/vijaykeerthy26a.html">Paper</a>
+          <a href="https://raw.githubusercontent.com/mlresearch/v300/main/assets/vijaykeerthy26a/vijaykeerthy26a.pdf">PDF</a>
+        </div>
+      </article>
+
       <ul class="pub-list">
-        <li>
-          <span class="year">2026</span>
-          <div>
-            <div class="pt">DataBench: A Benchmark Dataset to Evaluate Agents for Data Pipeline Remediation</div>
-            <div class="pa">Ritwik Chaudhuri, <span class="me">Deepak Vijaykeerthy</span>, Avirup Saha, Arvind Agarwal, Kushal Mukherjee, Sameep Mehta</div>
-            <div class="pv">Under review at KDD 2027</div>
-            <div class="pd">Most data-agent benchmarks test building pipelines from a clean spec, while production work is mostly repair: inferring what a broken pipeline was meant to do from its code, failed logs and database state without silently corrupting data. DataBench tests this across <strong>86 fault-injected Airflow and PostgreSQL cases</strong> in nine categories, where a fix counts only if the repaired pipeline executes and matches the exact ground-truth output table. <strong>Current LLM agents solve about 30%</strong>, handling surface connection or schema mismatches much better than data-semantic faults like missing values, format errors and constraint violations, where agents often make the pipeline run again while silently producing the wrong table.</div>
-          </div>
-        </li>
         <li>
           <span class="year">2024</span>
           <div>
