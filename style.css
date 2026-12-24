@@ -1,0 +1,574 @@
+/* Shared stylesheet for deepakvijaykee.github.io (homepage + future writing/blog posts) */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #fcfcf9;
+  color: #22252a;
+}
+
+body {
+  margin: 0;
+  background: #fcfcf9;
+  color: #22252a;
+  font-family: 'Source Serif 4', Georgia, Cambria, "Times New Roman", serif;
+  font-size: 16.5px;
+  line-height: 1.64;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #1a4b7c;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #103255;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #1a4b7c;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+strong {
+  font-weight: 600;
+  color: #111317;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  background: #f1efe8;
+  color: #1c1e22;
+  padding: 0.06em 0.3em;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: #111317;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  padding: 6px 10px;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+/* Homepage two-column shell: pinned left profile + narrow monograph reading column */
+.shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  column-gap: 52px;
+  align-items: start;
+}
+
+/* Left profile sidebar */
+aside.sidebar {
+  position: sticky;
+  top: 44px;
+}
+
+.avatar {
+  display: block;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
+  margin-bottom: 16px;
+  border: 1px solid #e4e1d7;
+}
+
+aside.sidebar h1 {
+  margin: 0 0 4px;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #111317;
+}
+
+.side-role {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  color: #525760;
+}
+
+.side-org {
+  margin: 2px 0 8px;
+  font-size: 15px;
+  color: #5b6068;
+}
+
+.side-focus {
+  margin: 0 0 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5b6068;
+}
+
+.group-label {
+  margin: 18px 0 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b6068;
+}
+
+.group-label:first-of-type {
+  margin-top: 0;
+}
+
+.side-email {
+  margin: 0 0 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #5b6068;
+  word-break: break-word;
+}
+
+.side-links {
+  list-style: none;
+  padding: 12px 0 0;
+  margin: 0;
+  border-top: 1px solid #e6e3da;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.side-nav {
+  list-style: none;
+  padding: 12px 0 0;
+  margin: 14px 0 0;
+  border-top: 1px solid #e6e3da;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.side-nav a {
+  color: #5b6068;
+}
+
+.side-nav a:hover {
+  color: #1a4b7c;
+}
+
+.email-btn,
+.copy-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: #1a4b7c;
+  cursor: pointer;
+  border-bottom: 1px dotted #1a4b7c;
+}
+
+.email-btn:hover,
+.copy-btn:hover {
+  color: #103255;
+  border-bottom-style: solid;
+}
+
+.copy-btn {
+  margin-left: 6px;
+  font-size: 12.5px;
+  color: #5b6068;
+  border-bottom-color: #b7b3a7;
+}
+
+/* Main reading column */
+main {
+  min-width: 0;
+}
+
+section {
+  margin-bottom: 36px;
+}
+
+section:last-of-type {
+  margin-bottom: 0;
+}
+
+h2 {
+  margin: 0 0 14px;
+  padding-bottom: 5px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #111317;
+  border-bottom: 1px solid #e6e3da;
+}
+
+h3 {
+  margin: 0 0 3px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #111317;
+}
+
+h3 code {
+  background: none;
+  padding: 0;
+  font-size: 0.94em;
+  font-weight: 600;
+  color: inherit;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.meta {
+  font-size: 14.5px;
+  font-style: italic;
+  font-weight: 400;
+  color: #5b6068;
+}
+
+.entry {
+  margin-bottom: 22px;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+/* Two-column aligned compact rows (Recent, Writing, older Publications) */
+.row-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.row-list li {
+  display: grid;
+  grid-template-columns: 102px minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+  align-items: baseline;
+}
+
+.row-list li:last-child {
+  margin-bottom: 0;
+}
+
+.row-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: #5b6068;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Natural inline collapse controls (no boxed widgets, no orphan stubs) */
+.inline-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 3px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: #1a4b7c;
+  cursor: pointer;
+  border-bottom: 1px dotted #9ab0c7;
+  white-space: nowrap;
+}
+
+.inline-toggle:hover {
+  color: #103255;
+  border-bottom-style: solid;
+  border-bottom-color: #103255;
+}
+
+.action-row .inline-toggle {
+  margin-left: 0;
+  font-size: inherit;
+}
+
+/* Progressive enhancement: only collapse when JS is active; crawlers/no-JS read all HTML */
+html.js .fold[data-collapsed="true"] {
+  display: none;
+}
+
+.fold-inline {
+  display: inline;
+}
+
+.inline-toggle[data-hidden="true"] {
+  display: none;
+}
+
+.fold-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: #2b2f35;
+}
+
+.fold-list li {
+  margin-bottom: 7px;
+}
+
+.fold-list li:last-child {
+  margin-bottom: 0;
+}
+
+.fold-more {
+  margin-top: 8px;
+  color: #2b2f35;
+}
+
+.fold-pub {
+  margin-top: 10px;
+  color: #2b2f35;
+}
+
+/* Publications */
+.pub-authors {
+  font-size: 14.5px;
+  color: #525760;
+  margin-top: 1px;
+}
+
+.pub-venue {
+  font-size: 14.5px;
+  font-style: italic;
+  color: #363a42;
+  margin-top: 1px;
+}
+
+.action-row {
+  margin-top: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  color: #5b6068;
+}
+
+.action-row .sep {
+  margin: 0 6px;
+  color: #c2beb2;
+}
+
+.pub-older {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #e6e3da;
+}
+
+.pub-older li {
+  grid-template-columns: 48px minmax(0, 1fr);
+  margin-bottom: 12px;
+}
+
+.more-pubs {
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: #5b6068;
+}
+
+footer.site-footer {
+  margin-top: 44px;
+  padding-top: 14px;
+  border-top: 1px solid #e6e3da;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: #6b7078;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+footer.site-footer a {
+  color: #6b7078;
+}
+
+footer.site-footer a:hover {
+  color: #1a4b7c;
+}
+
+/* Shared single-column layout for future standalone blog/writing posts */
+.article {
+  max-width: 670px;
+  margin: 0 auto;
+  padding: 44px 24px 80px;
+}
+
+.article-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  color: #5b6068;
+}
+
+.article h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #111317;
+}
+
+.article pre {
+  margin: 14px 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: #f4f2eb;
+  border: 1px solid #e6e3da;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.article pre code {
+  background: none;
+  padding: 0;
+}
+
+.article blockquote {
+  margin: 14px 0;
+  padding-left: 16px;
+  border-left: 2px solid #cfcabe;
+  color: #454a52;
+}
+
+@media (max-width: 780px) {
+  .shell {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+    padding: 28px 18px 56px;
+  }
+
+  aside.sidebar {
+    position: static;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e6e3da;
+  }
+
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .avatar {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .side-org {
+    margin-bottom: 0;
+  }
+
+  .side-email {
+    margin-bottom: 10px;
+  }
+
+  .side-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  .row-list li,
+  .pub-older li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+@media print {
+  html, body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .shell {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  aside.sidebar {
+    position: static;
+    margin-bottom: 14pt;
+    padding-bottom: 8pt;
+    border-bottom: 1px solid #cccccc;
+  }
+
+  .avatar,
+  .side-email,
+  .side-nav,
+  .inline-toggle,
+  .action-row .sep-toggle,
+  footer.site-footer a {
+    display: none !important;
+  }
+
+  .side-links {
+    border-top: 0;
+    padding-top: 4pt;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4pt 14pt;
+  }
+
+  html.js .fold[data-collapsed="true"] {
+    display: block !important;
+  }
+
+  html.js .fold-inline[data-collapsed="true"] {
+    display: inline !important;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+
+  .side-links a[href^="http"]::after,
+  .action-row a[href^="http"]::after,
+  h3 a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #444444;
+  }
+
+  .entry,
+  .pub-older li {
+    break-inside: avoid;
+  }
+}
