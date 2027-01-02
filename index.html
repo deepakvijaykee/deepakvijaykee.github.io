@@ -123,10 +123,11 @@
 
       <article class="entry">
         <h3><a href="https://github.com/deepakvijaykee/minilab"><code>minilab</code></a></h3>
-        <p><code>minilab</code> runs a <strong>complete post-training stack</strong> (pretraining, SFT, preference optimization and RLVR) on a single laptop GPU, with eight RL objectives sharing one rollout loop so objective differences are isolated from infra changes. The study built on it treats sparse-reward RL as an information problem before an optimization problem, since policy gradient can only reinforce trajectories the policy samples with non-zero probability and the verifier separates from surrounding failures. <button class="inline-toggle" type="button" aria-expanded="false" aria-controls="fold-minilab" data-open="Summary" data-close="Hide summary" onclick="toggleFold(this)">Summary</button></p>
+        <p><code>minilab</code> runs a <strong>complete post-training stack</strong> (pretraining, SFT, preference optimization and RLVR) on a single laptop GPU, with multiple RL objectives sharing one rollout loop so objective differences stay separate from infra changes. The study built on it treats sparse-reward RL as an information problem before an optimization problem, since policy gradient can only reinforce trajectories the policy samples with non-zero probability and the verifier separates from surrounding failures. <button class="inline-toggle" type="button" aria-expanded="false" aria-controls="fold-minilab" data-open="Summary" data-close="Hide summary" onclick="toggleFold(this)">Summary</button></p>
         <ul class="fold fold-list" id="fold-minilab" data-collapsed="true">
-          <li>On a multi-step tool-use task, online RL training reward rose while held-out reward dropped until <strong>SFT covered full trajectories with intermediate tool outputs</strong> (plus replay to prevent forgetting). Once SFT brought the task into a learnable regime, 20 steps of RL <strong>beat matched <code>lr=0</code> controls across all five seeds</strong>.</li>
-          <li>Streaming the backward pass across multi-turn rollout stages <strong>cut peak VRAM from ~22 GB (OOM on an L4) to under 5 GB without changing the gradient</strong>. Across the eight RL objectives, advantage normalization choices moved response length much more than <code>pass@4</code>.</li>
+          <li>When RLVR stalls on multi-turn tool use, the bottleneck is usually upstream of the RL update. Single-turn SFT fails because the model never practices acting after a live tool output, and uniform replay quietly forgets earlier skills unless replay weights the fragile ones.</li>
+          <li>Online training reward can climb while held-out accuracy drops, so the training curve alone doesn't prove learning. Whether a starting checkpoint has usable gradient signal also depends on rollout budget and group size surfacing rare successes, rather than a fixed checkpoint cutoff.</li>
+          <li>Once support and retention are sorted out, GRPO versus Dr. GRPO normalization moves completion length much more than accuracy, because per-length loss scaling weakens penalties on long wrong answers. Accumulating backward passes one turn at a time keeps multi-turn RL on a single GPU without changing the gradient.</li>
         </ul>
       </article>
     </section>
@@ -271,7 +272,7 @@
 
       <article class="entry">
         <h3>IBM Research <span class="meta">&middot; Research Engineer &middot; 2016 to present</span></h3>
-        <p>My primary thread at IBM is stateful simulated environments and harnesses for agentic RL, alongside continued pretraining, SFT and RLVR post-training on <strong>models up to 30B</strong>. Earlier I built foundation models for tabular data and LLM agents for data engineering, one of which <strong>shipped in watsonx.data integration</strong>. Before that I worked on fairness verification, explainability, adversarial robustness, test generation for ML systems and AutoML (<strong>shipped in IBM Watson Studio AutoAI</strong>).</p>
+        <p>My primary thread at IBM is stateful simulated environments and harnesses for agentic RL, alongside continued pretraining, SFT and RL post-training with PyTorch FSDP and veRL. Earlier I built foundation models for tabular data and LLM agents for data engineering, one of which <strong>shipped in watsonx.data integration</strong>. Before that I worked on fairness verification, explainability, adversarial robustness, test generation for ML systems and AutoML (<strong>shipped in IBM Watson Studio AutoAI</strong>).</p>
       </article>
 
       <article class="entry">
